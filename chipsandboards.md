@@ -36,4 +36,4 @@ It would be nice if this little low-cost design worked, but given the difficulti
 
 ## MKL25Z64 - Hopeful but untried
 
-I picked up three of these in little QFN32 packages for just over $3ea, as I'm amazed by the idea of having a USB host component so small and cheap.  Given these are the little siblings of the MKL25Z128 on the tested KL25Z Freedom board, I'm fairly hopeful that they will work.  Realistically, most people would do better starting with the $12 freedom board... but sub-square-inch boards have a special place in my heart.
+I picked up three of these in little QFN32 packaged Cortex M0's for just over $3 each, as I'm amazed by the idea of having a USB host processor so small and cheap, and figured they'd always make nice USB-serial SWD combination gadgets if nothing else.  Given these are the little siblings of the MKL25Z128 on the tested KL25Z Freedom board, I'm fairly hopeful that they will work.  Realistically, most people would do better starting with the $12 freedom board... but sub-square-inch boards have a special place in my heart.
