@@ -29,3 +29,11 @@ Unfortunately I have not been able to get this to work.  The availability of one
 Ultimately I have tried to make the Teensy host the dongle in two different ways - using a very very alpha Teensy-duino USB host library which it's author claims to work but for me produces no response from the modem or any other mass storage device.  Nor later efforts attempting to adapt an K20D50M MBED project for this closely related chip.  The latter *almost* works - after patching the library to wait until an SOF status bit reaches a satisfactory condition, I can talk to the modem enough to kick it out of mass storage mode and into operational mode.   And I receive superfluous status updates on the bulk in pipe.  But none of my write attempts subsequent to the mode change command seem to have any effect.
 
 For a while I wondered if this could be a power problem, as the Teensy design as a ~500ma PTC fuse on the power input, which with the way I've wired things up for hosting becomes the power output to the GSM dongle.  GSM radios are notorious for high pulsed power draw.  But I just used my fun little hot air station to replace the PTC with a 0-ohm 0603 jumper, without any change in observed behavior.  Given that this isn't any worse than the roundabout ways I'm providing power on the other boards, I don't think it's a power problem.
+
+## MCHCK / MK20DX32 / MK20DX64 - Unknown
+
+It would be nice if this little low-cost design worked, but given the difficulties with the apparently similar MK20DX256 on the Teensy3.1, I have my concerns.  I picked up a few of the MK20DX64's thinking I might make myself some super-MCHCK derivatives, as the Teensy is overspecked for most of what I contemplate anyway.  But this probably will wait given the difficulties with that Kinetis family I've had so far.
+
+## MKL25Z64 - Hopeful but untried
+
+I picked up three of these in little QFN32 packages for just over $3ea, as I'm amazed by the idea of having a USB host component so small and cheap.  Given these are the little siblings of the MKL25Z128 on the tested KL25Z Freedom board, I'm fairly hopeful that they will work.  Realistically, most people would do better starting with the $12 freedom board... but sub-square-inch boards have a special place in my heart.
