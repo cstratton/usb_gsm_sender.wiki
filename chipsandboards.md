@@ -16,7 +16,17 @@ I had on hand an abandoned toner transfer etched "1.5 layer" board of my own des
 
 ## STM32F4 Discovery ## -- UNTESTED, probably works
 
-Given the similarity to my custom STM32F405 board, it is assumed that this will probably work with minor changes to the Makefile project.  The F4 Discovery board is a pretty good deal - a $10 chip already on a board with a debugger and a USB target connector for only around $15.  But it is not a supported mbed target, so probably won't be easy to get working with the online build system.
+Given that this has a higher pin count version of the chip on my custom STM32F405 board, it is assumed that this will probably work with minor changes to the Makefile project.  The F4 Discovery board is a pretty good deal - a $10 chip already on a board with a debugger and a USB target connector for only around $15.  But it is not a supported mbed target, so probably won't be easy to get working with the online build system.  If you want to try, I'd start with the configuration for the [Seeed Arch Max](https://developer.mbed.org/platforms/Seeed-Arch-Max/), make sure to import mbed-src in place of the compiled mbed component, export a Makefile project, and make sure to change the debug UART to whichever one you plan to connect back to your host.  Confusingly, this is referred to in one place as "STDIO_UART", and elsewhere as "USBTX/USBRX", in reference to the CDC/ACM USB-Serial converter built into mbed-enabled interface chips.
+
+    mbed-src/targets/hal/TARGET_STM/TARGET_STM32F4/TARGET_ARCH_MAX/PeripheralNames.h
+    #define STDIO_UART     UART_1 //was UART_6
+
+    mbed-src/targets/hal/TARGET_STM/TARGET_STM32F4/TARGET_ARCH_MAX/PinNames.h    
+    //USBTX       = PC_6,	/* USART6 */
+    //USBRX       = PC_7,
+    USBTX       = PA_9,	/* USART1 */
+    USBRX       = PA_10,
+
 
 ## Kinetis KL25Z Freedom Board -- **TESTED**
 
