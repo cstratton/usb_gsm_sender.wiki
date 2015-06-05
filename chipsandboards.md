@@ -30,7 +30,7 @@ Given that this has a higher pin count version of the chip on my custom STM32F40
 
 ## Kinetis KL25Z Freedom Board -- **TESTED**
 
-This was actually the first board I got working, simply by borrowing a USB project for the KL46Z and soldering a wire between the debugger USB jack's ferrite filter as the source of power, and the target USB jack's in order to provide it to the GSM dongle.  A USB mouse example for this configuration worked right off the bat, and from there I was able to figure out how to do the necessary USB bulk operations to modeswitch the dongle and then command it to send USSD messages.
+This was actually the first board I got working, simply by borrowing a [USB project for the KL46Z](https://developer.mbed.org/users/va009039/code/KL46Z-USBHostMouse_HelloWorld/) and setting my target to the KL25Z - the author of the codebase was nice enough to check for that possibility in the target conditionals, too.  To power the modem I just soldered a wire between the ferrite on the interface USB socket and the one on the target socket - meaning the experiment can draw power from a host PC during debug, or a USB charger or power brick for stand-alone use.  A USB mouse example for this configuration worked right off the bat, and from there I was able to figure out how to do the necessary USB bulk operations to modeswitch the dongle and then command it to send USSD messages.
 
 ## Teensy3.1 - MK20DX256  -- Not so much :-(
 
