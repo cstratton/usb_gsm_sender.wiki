@@ -4,6 +4,6 @@ Welcome to the usb_gsm_sender wiki!
 
 [Toolchains](toolchains)
 
-[Compile and Flashing tools](compileandflashing)
+[Flashing and Debugging Solutions](flashanddebug)
 
 [Gotchas and Lessons Learned](gotchas)
