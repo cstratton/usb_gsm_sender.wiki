@@ -2,6 +2,8 @@
 
 This open source project [github repository](https://github.com/texane/stlink) has long been a favored solution for working with the inexpensive and flexible Discovery series of boards from ST. It has now been updated to work with the MBED-ified debug chip on the Nucleo boards, too, where it provides an alternate flashing mechanism and so far the only gdb solution which I have personally gotten to work on them.  
 
+This works pretty well on Linux once you get the udev rules sorted out.  I've managed to use it on OSX in the past, but only after a fair bit of hair-pulling in figuring out which port of LIBUSB to use, and shortcircuiting some autoconfiguration which was failing to identify the presence of even that.  Perhaps the situation has improved since I last needed to build it there.
+
 To use these, I add the following two Makefile targets
 
 
