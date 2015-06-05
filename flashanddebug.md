@@ -11,9 +11,10 @@ To use these, I add the following two Makefile targets
     
     debug:  $(PROJECT).elf
     	(killall -s 9 -q st-util ; echo)
-    #       run the interface widgit in its own little window in the upper right - optional
+    #   run the interface widgit in its own little window in the upper right
     	mate-terminal --geometry 48x10-0+0 --hide-menubar -t st-util -e st-util & 
-    #       if that doesn't work, you can first run st-util manually in a different terminal
+    #   if that doesn't work, you can first run 
+    #   st-util manually in a different terminal
     	arm-none-eabi-gdb -ex "target extended-remote :4242" $(PROJECT).elf
     	(killall -s 9 -q st-util ; echo)	
     
