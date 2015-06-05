@@ -25,6 +25,8 @@ But that's not what changed my mind.  #Rather, it was the discovery that I could
 
 Granted, this capability isn't perfect - but it is still a lot better than trying to wrestle the typical chip-vendor's demo into working form.  Some specific known issues:
 
+* The dates in the downloaded archive may be wrong, (possibly in the future ?) and thus confuse make.  To account for that, the first thing to do is a unix incantation of a form such as "find | xargs touch" to set the date on everything to the present _before_ even trying to build.
+
 * While you can generally under Linux write project binaries to the normal emulated disk to flash the target, this doesn't seem to work for writing an updated firmware to the interface chip itself, in hold-the-button-down-while-plugging-in mode.  I've seen it suggested but not managed to fully confirm that this can be accomplished without booting up a windows box, by using dd instead of a copy command, something along the lines of
 
    _dd if=newfirmware.bin of=/media/username/BOOTLOADER/whatever.bin conv=notrunc_
@@ -32,3 +34,7 @@ Granted, this capability isn't perfect - but it is still a lot better than tryin
 * It is removed that some version of OSX can't write even normal firmwares to the target due to issues between the fake drive and the operating system.  Perhaps the dd optional will work there, too - don't have one here at the moment to test.
 
 * Not all targets support exporting to GCC & Make - for example, the BLE Nano doesn't.  Often another board for the same chip can be used as a stand-in, for example the a larger nRF51822 board.  But then the resulting Makefile may turn out to be a bit broken, referencing different dependencies that inlucded in the download, or failing to take some steps... that's a complaint mostly tangential to this project, as so far I've only seen it with the nRF51822, which doesn't have USB host capability anyway.
+
+* Make sure that any project on which you plan to do serious post-export hackery, has been changed to use the mbed-src version of the libraries in which you will be able to make changes, rather than the pre-compiled mbed API library which is the usual dependence for most anything there.  As far as I can tell, you can just import mbed-src and delete mbed.
+
+* If building the same codebase for multiple targets, it would be really nice to clean up the Makefile, abstract out the target uniqueness, and have one source tree that builds to multiple project directories, flashes multiple distinct boards, and fires up appropriate gdbservers on request.   I'm actually _almost_ there, but it is a bit complicated by the fact that the structure and naming patterns of even things as common as cmsis aren't quite the same between different boards with the same family and vendor of part, let alone between an STM32F4 target and a KL25Z one.
