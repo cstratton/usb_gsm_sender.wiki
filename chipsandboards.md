@@ -8,7 +8,7 @@ One downside of this board is that there is no USB connector for the target chip
 
 ## STM32F411RE Nucleo -- **TESTED**
 
-I picked up the F411 board at the same time as its F401 cousin above, and have not had time to really delve into the differences, though the cardstock insert suggests this one can be clocked at 100 MHz vs. the 84 MHz limit of the F401.  On a whim I simply flashed my F401 build to it and moved over the USB wires to the same pins.  It booted (no doubt with the PLL programmed for only 84 MHz), modeswitched the USB dongle, and get affirmative responses to its commands - which is not really surprising as ST's parts are fairly compatible in their peripheral details and to a large degree pinout between family members. Though there are some big jumps between the F1 parts and the others!
+I picked up the F411 board at the same time as its F401 cousin above, and have not had time to really delve into the differences, though the cardstock insert suggests this one can be clocked at 100 MHz vs. the 84 MHz limit of the F401.  This one should also be supported with mbed online.  On a whim as a quick test I simply flashed the binary fro my F401 build to it and moved over the USB wires to the same pins.  It booted (no doubt with the PLL programmed for only 84 MHz), modeswitched the USB dongle, and got affirmative responses to its commands - which is not really surprising as ST's parts are fairly compatible in their peripheral details and to a large degree pinout between family members. Though there are some big jumps between the F1 parts and the others!
 
 ## STM32F405 on Custom Board -- **TESTED**
 
