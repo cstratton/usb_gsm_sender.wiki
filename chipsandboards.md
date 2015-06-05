@@ -6,9 +6,9 @@ Handy features include a prominent reset button, a lot of I/O breakout (some of 
 
 One downside of this board is that there is no USB connector for the target chip at all - the upside is that instead of search for the right adapter cable for host mode, you can just hack the end off an extension, and wire it in to the headers yourself.
 
-## STM32F401RE Nucleo -- **UNTESTED**
+## STM32F401RE Nucleo -- **TESTED**
 
-This board is on-hand but has not yet been tested.  It is the same price as the `401 version, and it is assumed that it will work comparably, but that is not yet known.
+I picked up this board at the same time as its F401 cousin, and have not had time to really delve into the differences, though the cardstock insert suggests this one can be clocked at 100 MHz vs. the 84 MHz limit of the `F401.  On a whim I simply flashed my `F401 build to it and moved over the USB wires to the same pins.  It booted and worked - which is not really surprising as ST's parts are fairly compatible in their peripheral details and to a large degree pinout between family members. Though there are some big jumps between the F1 parts and the others!
 
 ## STM32F405 on Custom Board -- **TESTED**
 
