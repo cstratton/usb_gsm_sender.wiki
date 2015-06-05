@@ -4,7 +4,7 @@ At the moment, this looks like the best choice.  It's cheap ($10.33), generally 
 
 Handy features include a prominent reset button, a lot of I/O breakout (some of it Arduino form-factor, though 3.3v), and the presumably it inherits the ST Discovery board's ability to flash and debug off-bard  targets, though perhaps not via the mbed virtual disk mechansim (untested).
 
-One downside of this board is that there is no USB connector for the target chip at all - the upside is that instead of search for the right adapter cable for host mode, you can just hack the end off an extension, and wire it in to the headers yourself.
+One downside of this board is that there is no USB connector for the target chip at all - the upside is that instead of searching for the right adapter cable for host mode, you can just hack the end off an extension, and wire it in to the headers yourself (this is 12mbit/s USB fullspeed, and the ugliness is only a few cm from the end of the line.  Lack of a clean signal routing could be more of an issue at 480mbit/s high speed, but the chip can't do that without an external transceiver anyway)
 
 ## STM32F411RE Nucleo -- **TESTED**
 
