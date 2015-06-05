@@ -18,14 +18,14 @@ I had on hand an abandoned toner transfer etched "1.5 layer" board of my own des
 
 Given the similarity to my custom STM32F405 board, it is assumed that this will probably work with minor changes to the Makefile project.  The F4 Discovery board is a pretty good deal - a $10 chip already on a board with a debugger and a USB target connector for only around $15.  But it is not a supported mbed target, so probably won't be easy to get working with the online build system.
 
-## Kinetis KL25Z Freedom Board ## -- **TESTED**
+## Kinetis KL25Z Freedom Board -- **TESTED**
 
 This was actually the first board I got working, simply by borrowing a USB project for the KL46Z and soldering a wire between the debugger USB jack's ferrite filter as the source of power, and the target USB jack's in order to provide it to the GSM dongle.  A USB mouse example for this configuration worked right off the bat, and from there I was able to figure out how to do the necessary USB bulk operations to modeswitch the dongle and then command it to send USSD messages.
 
-## Teensy3.1 - MK20DX256 ## -- Not so much :-(
+## Teensy3.1 - MK20DX256  -- Not so much :-(
 
 Unfortunately I have not been able to get this to work.  The availability of one of these $20 modules at a hackathon made it the initial target for this project.  But dealing with the USB host constraints seemed beyond the scale of a weekend, so I did the first version with a more expensive UART-connected GSM modem instead.
 
 Ultimately I have tried to make the Teensy host the dongle in two different ways - using a very very alpha Teensy-duino USB host library which it's author claims to work but for me produces no response from the modem or any other mass storage device.  Nor later efforts attempting to adapt an K20D50M MBED project for this closely related chip.  The latter *almost* works - after patching the library to wait until an SOF status bit reaches a satisfactory condition, I can talk to the modem enough to kick it out of mass storage mode and into operational mode.   And I receive superfluous status updates on the bulk in pipe.  But none of my write attempts subsequent to the mode change command seem to have any effect.
 
-In theory this could be a power problem - the Teensy3.1 has a 500ma PTC fuse on the USB jack, and in my usage that is the path which power from the hosting breadboard takes in going out to the GSM modem.  GSM implementations are notorious for high pulsed power draw, so I could see it being an issue.  But I've made my best efforts to bypass this PTC fuse.  Given that I just unpacked a spiffy, tiny little hot air rework station, maybe I should give it another go.
+For a while I wondered if this could be a power problem, as the Teensy design as a ~500ma PTC fuse on the power input, which with the way I've wired things up for hosting becomes the power output to the GSM dongle.  GSM radios are notorious for high pulsed power draw.  But I just used my fun little hot air station to replace the PTC with a 0-ohm 0603 jumper, without any change in observed behavior.  Given that this isn't any worse than the roundabout ways I'm providing power on the other boards, I don't think it's a power problem.
