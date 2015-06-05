@@ -1,0 +1,31 @@
+## STM32F401RE Nucleo - **TESTED**
+
+At the moment, this looks like the best choice.  It's cheap ($10.33), generally available, well supported by both [mbed](https://developer.mbed.org/platforms/ST-Nucleo-F401RE/) and GCC, the latter working well with the flashing and debug solutions from current versions of the open-source [stlink repository](https://github.com/texane/stlink) right here on github. 
+
+Handy features include a prominent reset button, a lot of I/O breakout (some of it Arduino form-factor, though 3.3v), and the presumably it inherits the ST Discovery board's ability to flash and debug off-bard  targets, though perhaps not via the mbed virtual disk mechansim (untested).
+
+One downside of this board is that there is no USB connector for the target chip at all - the upside is that instead of search for the right adapter cable for host mode, you can just hack the end off an extension, and wire it in to the headers yourself.
+
+## STM32F401RE Nucleo -- **UNTESTED**
+
+This board is on-hand but has not yet been tested.  It is the same price as the `401 version, and it is assumed that it will work comparably, but that is not yet known.
+
+## STM32F405 on Custom Board -- **TESTED**
+
+I had on hand an abandoned toner transfer etched "1.5 layer" board of my own design for the powerhouse STM32F405 chip ($10 for the chip alone) that I only ever installed enough parts on for the crudest of tests.  Once I got this project working on the KL25Z, I borrowed an STM32F407 target configuration on mbed and adapted it into a Makefile and sources targeting my board.  Ultimately this worked, but it took a long time to discover that, as I hadn't realized that the mbed sources encode the primary debug UART pin assignments in two places rather than one, so the _real_ output was still going to UART6, rather than UART1 which is connected on my board.
+
+## STM32F4 Discovery ## -- UNTESTED, probably works
+
+Given the similarity to my custom STM32F405 board, it is assumed that this will probably work with minor changes to the Makefile project.  The F4 Discovery board is a pretty good deal - a $10 chip already on a board with a debugger and a USB target connector for only around $15.  But it is not a supported mbed target, so probably won't be easy to get working with the online build system.
+
+## Kinetis KL25Z Freedom Board ## -- **TESTED**
+
+This was actually the first board I got working, simply by borrowing a USB project for the KL46Z and soldering a wire between the debugger USB jack's ferrite filter as the source of power, and the target USB jack's in order to provide it to the GSM dongle.  A USB mouse example for this configuration worked right off the bat, and from there I was able to figure out how to do the necessary USB bulk operations to modeswitch the dongle and then command it to send USSD messages.
+
+## Teensy3.1 - MK20DX256 ## -- Not so much :-(
+
+Unfortunately I have not been able to get this to work.  The availability of one of these $20 modules at a hackathon made it the initial target for this project.  But dealing with the USB host constraints seemed beyond the scale of a weekend, so I did the first version with a more expensive UART-connected GSM modem instead.
+
+Ultimately I have tried to make the Teensy host the dongle in two different ways - using a very very alpha Teensy-duino USB host library which it's author claims to work but for me produces no response from the modem or any other mass storage device.  Nor later efforts attempting to adapt an K20D50M MBED project for this closely related chip.  The latter *almost* works - after patching the library to wait until an SOF status bit reaches a satisfactory condition, I can talk to the modem enough to kick it out of mass storage mode and into operational mode.   And I receive superfluous status updates on the bulk in pipe.  But none of my write attempts subsequent to the mode change command seem to have any effect.
+
+In theory this could be a power problem - the Teensy3.1 has a 500ma PTC fuse on the USB jack, and in my usage that is the path which power from the hosting breadboard takes in going out to the GSM modem.  GSM implementations are notorious for high pulsed power draw, so I could see it being an issue.  But I've made my best efforts to bypass this PTC fuse.  Given that I just unpacked a spiffy, tiny little hot air rework station, maybe I should give it another go.
