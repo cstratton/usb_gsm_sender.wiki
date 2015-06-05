@@ -4,19 +4,19 @@ This open source project [github repository](https://github.com/texane/stlink) h
 
 To use these, I add the following two Makefile targets
 
-`
-flash:  $(PROJECT).bin
-	(killall -s 9 -q st-util ; echo) #get rid of any previous instance
-	st-flash write $(PROJECT).bin 0x8000000
 
-debug:  $(PROJECT).elf
-	(killall -s 9 -q st-util ; echo)
-#       run the interface widgit in its own little window in the upper right - optional
-	mate-terminal --geometry 48x10-0+0 --hide-menubar -t st-util -e st-util & 
-#       if that doesn't work, you can run st-util in its own window
-	arm-none-eabi-gdb -ex "target extended-remote :4242" $(PROJECT).elf
-	(killall -s 9 -q st-util ; echo)	
-`
+    flash:  $(PROJECT).bin
+    	(killall -s 9 -q st-util ; echo) #get rid of any previous instance
+    	st-flash write $(PROJECT).bin 0x8000000
+    
+    debug:  $(PROJECT).elf
+    	(killall -s 9 -q st-util ; echo)
+    #       run the interface widgit in its own little window in the upper right - optional
+    	mate-terminal --geometry 48x10-0+0 --hide-menubar -t st-util -e st-util & 
+    #       if that doesn't work, you can first run st-util manually in a different terminal
+    	arm-none-eabi-gdb -ex "target extended-remote :4242" $(PROJECT).elf
+    	(killall -s 9 -q st-util ; echo)	
+    
 
 ## MBED Virtual Disk ##
 
