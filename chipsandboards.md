@@ -46,6 +46,12 @@ An additional downside of the Teensy3.1 platform for a USB host project is that 
 
 It would be nice if this little low-cost design worked, but given the difficulties with the apparently similar MK20DX256 on the Teensy3.1, I have my concerns.  I picked up a few of the MK20DX64's thinking I might make myself some super-MCHCK derivatives, as the Teensy is overspecked for most of what I contemplate anyway.  But this probably will wait given the difficulties with that Kinetis family I've had so far.
 
+Update - nope, doesn't work.  Gets halfway just like the Teensy3.1's chip from this family.
+
+The K20 proves a bit "interesting" to work with.  RAM is split evenly above and below 0x20000000.  And it likes to go into a reset loop - the magic incantation in the openocd telnet interface to solve that is "kinetis mdm mass_erase".  Also may have to explicitly disable the watchdog before copying data to ram. Crystal doesn't need loading caps, if you program the internal one.
+
+Finally - when hand etching boards, inspect carefully for broken traces!  I turned out to have two, which I only discovered after the fact in going back and looking at a close-up picture I took before placing components.
+
 ## MKL25Z64 - Hopeful but untried
 
 I picked up three of these in little QFN32 packaged Cortex M0's for just over $3 each, as I'm amazed by the idea of having a USB host processor so small and cheap, and figured they'd always make nice USB-serial SWD combination gadgets if nothing else.  Given these are the little siblings of the MKL25Z128 on the tested KL25Z Freedom board, I'm fairly hopeful that they will work.  Realistically, most people would do better starting with the $12 freedom board... but sub-square-inch boards have a special place in my heart.
