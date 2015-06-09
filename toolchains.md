@@ -31,7 +31,7 @@ Granted, this capability isn't perfect - but it is still a lot better than tryin
 
    _dd if=newfirmware.bin of=/media/username/BOOTLOADER/whatever.bin conv=notrunc_
 
-* It is removed that some version of OSX can't write even normal firmwares to the target due to issues between the fake drive and the operating system.  Perhaps the dd optional will work there, too - don't have one here at the moment to test.
+* It is rumored that some version of OSX can't write even normal firmwares to the target due to issues between the fake drive and the operating system.  Perhaps the dd optional will work there, too - don't have one here at the moment to test.
 
 * Not all targets support exporting to GCC & Make - for example, the BLE Nano doesn't.  Often another board for the same chip can be used as a stand-in, for example the a larger nRF51822 board.  But then the resulting Makefile may turn out to be a bit broken, referencing different dependencies that inlucded in the download, or failing to take some steps... that's a complaint mostly tangential to this project, as so far I've only seen it with the nRF51822, which doesn't have USB host capability anyway.
 
